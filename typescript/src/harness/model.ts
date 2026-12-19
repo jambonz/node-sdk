@@ -19,7 +19,7 @@ export interface StreamRequest {
   model: string;
   messages: ChatMessage[];
   tools?: ChatTool[];
-  /** Extra request body fields (temperature, max_tokens, ...). */
+  /** Extra request body fields (temperature, max_completion_tokens, ...). */
   params?: Record<string, unknown>;
   signal: AbortSignal;
 }
@@ -29,6 +29,13 @@ export class ModelError extends Error {
     super(message);
     this.name = 'ModelError';
   }
+}
+
+/** OpenAI gpt-5.6+ 400 on function tools, and gpt-5.5+ on temperature, unless reasoning is off; sol/astra/pro reject none. */
+export function needsEffortNone(model: string, tools: boolean, temperature: boolean): boolean {
+  if (/-(sol|astra|pro)\b/i.test(model)) return false;
+  if (tools && /^(ft:)?gpt-(5\.([6-9]|\d{2,})|[6-9])/i.test(model)) return true;
+  return temperature && /^(ft:)?gpt-(5\.([5-9]|\d{2,})|[6-9])/i.test(model);
 }
 
 export function createModelClient(opts: ModelClientOptions = {}) {
@@ -45,12 +52,9 @@ export function createModelClient(opts: ModelClientOptions = {}) {
         messages: req.messages,
         stream: true,
       };
-      if (req.tools?.length) {
-        body.tools = req.tools;
-        // gpt-6 accepts function tools on chat completions only with reasoning off; sol/astra reject none
-        if (/^(ft:)?gpt-[6-9]/i.test(req.model) && !/-(sol|astra)\b/i.test(req.model) && body.reasoning_effort === undefined) {
-          body.reasoning_effort = 'none';
-        }
+      if (req.tools?.length) body.tools = req.tools;
+      if (body.reasoning_effort === undefined && needsEffortNone(req.model, !!req.tools?.length, body.temperature !== undefined)) {
+        body.reasoning_effort = 'none';
       }
 
       const res = await fetch(`${baseURL}/chat/completions`, {

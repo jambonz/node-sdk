@@ -296,6 +296,12 @@ describe('harness: tools', () => {
     ['astra rejects none', 'gpt-6-astra', true, {}, undefined],
     ['tools, caller sets reasoning_effort', 'gpt-6-luna', true, { reasoning_effort: 'low' }, 'low'],
     ['no tools', 'gpt-6-luna', false, {}, undefined],
+    ['gpt-5.6 tools', 'gpt-5.6-luna', true, {}, 'none'],
+    ['gpt-5.5 tools work at default effort', 'gpt-5.5', true, {}, undefined],
+    ['pro rejects none', 'gpt-5.6-pro', true, {}, undefined],
+    ['temperature, no tools', 'gpt-6-luna', false, { temperature: 0.4 }, 'none'],
+    ['temperature on gpt-5.5', 'gpt-5.5', false, { temperature: 0.4 }, 'none'],
+    ['temperature on gpt-5.4-mini', 'gpt-5.4-mini', false, { temperature: 0.4 }, undefined],
   ])('gpt-6 reasoning_effort default: %s', async (_name, modelId, withTools, modelParams, expected) => {
     const studioTool = { type: 'function', function: { name: 'get_weather', parameters: { type: 'object', properties: {} } } };
     const port = await setup(() => [text('Hi.'), finish()], { model: modelId, modelParams });

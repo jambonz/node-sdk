@@ -108,7 +108,7 @@ export interface HarnessOptions {
   greeting?: string;
   /** The OpenAI-compatible endpoint. Defaults from `OPENAI_API_KEY` / `OPENAI_BASE_URL`. */
   client?: ModelClientOptions;
-  /** Extra chat-completion request fields (temperature, max_tokens, ...). */
+  /** Extra chat-completion request fields (temperature, max_completion_tokens, ...). */
   modelParams?: Record<string, unknown>;
   /** Most model calls in one turn when the model keeps calling tools. Default 5. */
   maxToolRounds?: number;
