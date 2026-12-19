@@ -83,7 +83,7 @@ import { createHarness } from '@jambonz/sdk/harness';
 
 createHarness({
   apiKey: process.env.HARNESS_API_KEY,           // jambonz must send Authorization: Bearer <apiKey>
-  model: 'gpt-4.1-mini',                         // OpenAI-compatible; client: { apiKey, baseURL } (default OPENAI_API_KEY / OPENAI_BASE_URL)
+  model: 'gpt-6-luna',                           // OpenAI-compatible; client: { apiKey, baseURL } (default OPENAI_API_KEY / OPENAI_BASE_URL)
   instructions: 'You answer calls for Acme.',
   async beforeModel(turn, ctx) {                 // routing, retrieval, gating, prompt assembly
     if (/hours/i.test(turn.text)) return { reply: 'We are open nine to five.', route: 'faq' };

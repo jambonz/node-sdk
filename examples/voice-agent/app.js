@@ -31,13 +31,12 @@ app.post('/incoming', (req, res) => {
     },
     {
       verb: 'openai_s2s',
-      model: 'gpt-4o',
+      model: 'gpt-realtime-2.1',
       auth: { apiKey: process.env.OPENAI_API_KEY },
       llmOptions: {
         messages: [
           { role: 'system', content: SYSTEM_PROMPT }
         ],
-        temperature: 0.7,
         tools: [
           {
             type: 'function',

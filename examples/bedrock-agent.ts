@@ -13,7 +13,7 @@ const envVars = {
   LLM_MODEL: {
     type: 'string' as const,
     description: 'LLM model to use',
-    default: 'gpt-4.1-mini',
+    default: 'gpt-6-luna',
   },
   CARTESIA_VOICE: {
     type: 'string' as const,
@@ -75,7 +75,7 @@ interface AgentOptions {
 function handleSession(session: Session, opts: AgentOptions) {
   const log = logger.child({ call_sid: session.callSid });
   const llmVendor = session.data.env_vars?.LLM_VENDOR || 'openai';
-  const model = session.data.env_vars?.LLM_MODEL || 'gpt-4.1-mini';
+  const model = session.data.env_vars?.LLM_MODEL || 'gpt-6-luna';
   const voice = session.data.env_vars?.[opts.tts.voiceEnvVar]
     || envVars[opts.tts.voiceEnvVar as keyof typeof envVars]?.default;
   const systemPrompt = session.data.env_vars?.SYSTEM_PROMPT || envVars.SYSTEM_PROMPT.default;

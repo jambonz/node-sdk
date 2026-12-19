@@ -48,11 +48,10 @@ svc.on('session:new', (session) => {
       },
     })
     .openai_s2s({
-      model: 'gpt-4o',
+      model: 'gpt-realtime-2.1',
       auth: { apiKey },
       llmOptions: {
         messages: [{ role: 'system', content: SYSTEM_PROMPT }],
-        temperature: 0.7,
         tools: [
           {
             type: 'function',
