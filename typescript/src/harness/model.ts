@@ -31,9 +31,9 @@ export class ModelError extends Error {
   }
 }
 
-/** OpenAI gpt-5.6+ 400 on function tools, and gpt-5.5+ on temperature, unless reasoning is off; sol/astra/pro reject none. */
+/** OpenAI gpt-5.6+ 400 on function tools, and gpt-5.5+ on temperature, unless reasoning is off; astra/pro and gpt-6.1+ sol reject none. */
 export function needsEffortNone(model: string, tools: boolean, temperature: boolean): boolean {
-  if (/-(sol|astra|pro)\b/i.test(model)) return false;
+  if (/-(astra|pro)\b|gpt-(6\.[1-9]|[7-9])[\d.]*-sol\b/i.test(model)) return false;
   if (tools && /^(ft:)?gpt-(5\.([6-9]|\d{2,})|[6-9])/i.test(model)) return true;
   return temperature && /^(ft:)?gpt-(5\.([5-9]|\d{2,})|[6-9])/i.test(model);
 }

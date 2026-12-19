@@ -293,6 +293,7 @@ describe('harness: tools', () => {
     ['tools, no reasoning_effort', 'gpt-6-luna', true, {}, 'none'],
     ['fine-tuned', 'ft:gpt-6-luna:org::abc', true, {}, 'none'],
     ['sol rejects none', 'gpt-6.2-sol', true, {}, undefined],
+    ['gpt-6-sol accepts none', 'gpt-6-sol', true, {}, 'none'],
     ['astra rejects none', 'gpt-6-astra', true, {}, undefined],
     ['tools, caller sets reasoning_effort', 'gpt-6-luna', true, { reasoning_effort: 'low' }, 'low'],
     ['no tools', 'gpt-6-luna', false, {}, undefined],
