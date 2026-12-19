@@ -45,7 +45,13 @@ export function createModelClient(opts: ModelClientOptions = {}) {
         messages: req.messages,
         stream: true,
       };
-      if (req.tools?.length) body.tools = req.tools;
+      if (req.tools?.length) {
+        body.tools = req.tools;
+        // gpt-6 accepts function tools on chat completions only with reasoning off; sol/astra reject none
+        if (/^(ft:)?gpt-[6-9]/i.test(req.model) && !/-(sol|astra)\b/i.test(req.model) && body.reasoning_effort === undefined) {
+          body.reasoning_effort = 'none';
+        }
+      }
 
       const res = await fetch(`${baseURL}/chat/completions`, {
         method: 'POST',

@@ -33,7 +33,7 @@ npm start
 | `HARNESS_API_KEY` | unset (no auth) | when set, jambonz must send `Authorization: Bearer <key>` |
 | `OPENAI_API_KEY` | | key for the model endpoint |
 | `OPENAI_BASE_URL` | `https://api.openai.com/v1` | any OpenAI-compatible chat-completions endpoint |
-| `MODEL` | `gpt-4.1-mini` | model name |
+| `MODEL` | `gpt-6-luna` | model name |
 | `OPERATOR_NUMBER` | unset | number to transfer to when the caller presses 0 |
 | `LOG_LEVEL` | `info` | pino log level |
 

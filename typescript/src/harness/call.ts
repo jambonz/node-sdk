@@ -524,7 +524,7 @@ export class HarnessCall {
   }
 
   private async modelLoop(turn: HarnessTurn, plan: BeforeModelResult, writer: ReplyWriter, rec: TurnRecorder, signal: AbortSignal) {
-    const model = plan.model ?? this.opts.model ?? 'gpt-4.1-mini';
+    const model = plan.model ?? this.opts.model ?? 'gpt-6-luna';
     const instructions = plan.instructions ?? this.opts.instructions;
     const tools = this.toolsFor(plan);
     const base: ChatMessage[] = plan.messages

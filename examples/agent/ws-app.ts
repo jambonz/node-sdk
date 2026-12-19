@@ -113,7 +113,7 @@ svc.on('session:new', (session) => {
       },
       llm: {
         vendor: 'openai',
-        model: 'gpt-4o',
+        model: 'gpt-6-luna',
         auth: { apiKey },
         llmOptions: {
           maxTokens: 1024,

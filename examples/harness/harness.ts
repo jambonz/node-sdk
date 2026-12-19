@@ -45,7 +45,7 @@ function route(text: string): keyof typeof PROCEDURES | undefined {
 createHarness({
   logger,
   apiKey: process.env.HARNESS_API_KEY, // the key in the jambonz Harness credential
-  model: process.env.MODEL ?? 'gpt-4.1-mini',
+  model: process.env.MODEL ?? 'gpt-6-luna',
   instructions:
     'You answer phone calls for Acme Energy. Be warm and brief: one or two sentences, plain text, no lists or markdown.',
   greeting: 'Thanks for calling Acme Energy. How can I help you today?',

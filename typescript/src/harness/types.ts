@@ -100,7 +100,7 @@ export type EventHandlers = {
 };
 
 export interface HarnessOptions {
-  /** The model used for every turn unless `beforeModel` says otherwise. Default `gpt-4.1-mini`. */
+  /** The model used for every turn unless `beforeModel` says otherwise. Default `gpt-6-luna`. */
   model?: string;
   /** The system prompt. */
   instructions?: string;

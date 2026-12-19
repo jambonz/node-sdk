@@ -90,7 +90,7 @@ svc.on('session:new', (session) => {
           agent: {
             listen: { provider: { type: 'deepgram', model: 'nova-3' } },
             think: {
-              provider: { type: 'open_ai', model: 'gpt-4o-mini' },
+              provider: { type: 'open_ai', model: 'gpt-5.4-mini' },
               prompt: 'Please help the user with their request.',
               functions: [
                 {

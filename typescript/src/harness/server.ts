@@ -33,7 +33,7 @@ function reject(socket: Duplex, status: number, text: string) {
  * @example
  * ```ts
  * import { createHarness } from '@jambonz/sdk/harness';
- * createHarness({ model: 'gpt-4.1-mini', instructions: 'You answer calls for Acme.' }).listen(8080);
+ * createHarness({ model: 'gpt-6-luna', instructions: 'You answer calls for Acme.' }).listen(8080);
  * ```
  */
 export function createHarness(options: HarnessOptions = {}): HarnessServer {

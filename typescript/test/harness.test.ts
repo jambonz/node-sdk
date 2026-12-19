@@ -288,6 +288,22 @@ describe('harness: tools', () => {
     expect(done.turn_record.own_tools).toEqual([{ name: 'lookup_outage', ok: true, ms: expect.any(Number) }]);
     expect(done.turn_record.flags).toEqual(['outage_found']);
   });
+
+  it.each([
+    ['tools, no reasoning_effort', 'gpt-6-luna', true, {}, 'none'],
+    ['fine-tuned', 'ft:gpt-6-luna:org::abc', true, {}, 'none'],
+    ['sol rejects none', 'gpt-6.2-sol', true, {}, undefined],
+    ['astra rejects none', 'gpt-6-astra', true, {}, undefined],
+    ['tools, caller sets reasoning_effort', 'gpt-6-luna', true, { reasoning_effort: 'low' }, 'low'],
+    ['no tools', 'gpt-6-luna', false, {}, undefined],
+  ])('gpt-6 reasoning_effort default: %s', async (_name, modelId, withTools, modelParams, expected) => {
+    const studioTool = { type: 'function', function: { name: 'get_weather', parameters: { type: 'object', properties: {} } } };
+    const port = await setup(() => [text('Hi.'), finish()], { model: modelId, modelParams });
+    const c = await call(port, withTools ? { tools: [studioTool] } : {});
+    c.send('turn:start', { turn_id: 1, input: { type: 'speech', text: 'hello' } });
+    await c.waitFor((m) => m.type === 'reply:done');
+    expect(model!.requests[0].body.reasoning_effort).toBe(expected);
+  });
 });
 
 describe('harness: checks and records', () => {
